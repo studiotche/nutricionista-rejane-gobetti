@@ -8,11 +8,18 @@
  *    frame do RAF tentando aplicar a interpolação smooth nativa sobre o Lenis.
  * 2. Previne reinicializações duplicadas via guard global __SSLenisLiteBootstrapped.
  * 3. Só inicializa no desktop (viewport >= 1025px), mantendo o mobile com rolagem nativa fluida.
+ *
+ * Usa o pacote `lenis` (1.x) com interpolação contínua (lerp). A versão antiga
+ * (@studio-freight/lenis 0.2.x, descontinuada) reiniciava uma animação de 1,2s a
+ * cada evento da rodinha, fazendo a velocidade "pulsar" e o scroll parecer tremido.
  */
-import type Lenis from "@studio-freight/lenis";
+import type Lenis from "lenis";
 
 const MIN_WIDTH = 1025;
-const HEADER_OFFSET = -88; // compensa o header fixo de 88px ao rolar para âncoras
+const HEADER_OFFSET = -88; // compensa o header fixo de 88px ao rolar para âncoras (fallback nativo)
+// O Lenis 1.x já desconta o `scroll-padding-top: 88px` do <html> (global.css),
+// então não somamos o offset de novo, senão a âncora para 88px abaixo do lugar.
+const LENIS_OFFSET = 0;
 
 interface WindowWithLenisGuard extends Window {
   __SSLenisLiteBootstrapped?: boolean;
@@ -39,6 +46,9 @@ html.lenis {
 }
 .lenis.lenis-stopped {
     overflow: hidden !important;
+}
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
 }`;
   const styleEl = document.createElement("style");
   styleEl.id = "sslenisl-css";
@@ -93,7 +103,7 @@ function wireAnchors(lenis: Lenis): void {
       event.preventDefault();
 
       if (lenis && typeof lenis.scrollTo === "function") {
-        lenis.scrollTo(target, { offset: HEADER_OFFSET });
+        lenis.scrollTo(target, { offset: LENIS_OFFSET });
       } else {
         fallbackSmoothTo(target);
       }
@@ -120,7 +130,7 @@ function scrollToHashOnLoad(lenis: Lenis): void {
     const target = resolveTarget(location.hash);
     if (!target) return;
     try {
-      lenis.scrollTo(target, { offset: HEADER_OFFSET });
+      lenis.scrollTo(target, { offset: LENIS_OFFSET });
     } catch {
       fallbackSmoothTo(target);
     }
@@ -136,21 +146,21 @@ async function initSmoothScroll(): Promise<void> {
 
   let lenis: Lenis;
   try {
-    const { default: LenisCtor } = await import("@studio-freight/lenis");
+    const { default: LenisCtor } = await import("lenis");
 
     // Injeta CSS necessário do Lenis antes de iniciar o loop de RAF
     injectLenisCSS();
 
     lenis = new LenisCtor({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: "vertical",
-      gestureDirection: "vertical",
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      syncTouch: false,
       touchMultiplier: 2,
+      orientation: "vertical",
+      gestureOrientation: "vertical",
       infinite: false,
+      autoRaf: false,
     });
   } catch {
     return;

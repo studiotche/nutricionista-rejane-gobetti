@@ -15,8 +15,6 @@ export const site = {
   email: "rgobetticardoso@gmail.com",
   instagram: "https://www.instagram.com/drarejanegobetti/",
   facebook: "https://www.facebook.com/profile.php?id=100063580780013",
-  facebookReviews:
-    "https://www.facebook.com/profile.php?id=100063580780013&sk=reviews",
   hours: [
     {
       days: "Atendimento particular",
@@ -27,10 +25,6 @@ export const site = {
     "https://www.google.com/maps/place/Nutricionista+Rejane+Gobetti+Cardoso/@-29.9181021,-51.1813753,17z/data=!3m1!4b1!4m6!3m5!1s0x95197bdca7e82617:0xb3dd73baa5b8dca4!8m2!3d-29.9181021!4d-51.1813753!16s%2Fg%2F11x0jqpr9b",
   googleRating: {
     score: "4,9",
-  },
-  facebookRating: {
-    percent: "100%",
-    reviews: 28,
   },
   geo: {
     latitude: -29.9181021,
@@ -67,7 +61,7 @@ export const site = {
     ],
   },
   assets: {
-    logo: "/assets/images/logo-nutricionista-rejane-gobetti.webp",
+    logo: "/assets/images/logo-nutricionista-rejane-gobetti.svg",
     hero: "/assets/images/hero-rejane-gobetti.webp",
     heroMobile: "/assets/images/hero-mobile-rejane-gobetti.webp",
     about: "/assets/images/sobre-rejane-gobetti.webp",
@@ -115,8 +109,9 @@ export const pillars = [
   },
 ] as const;
 
-// Recomendações reais publicadas na página do Facebook da nutricionista
-// (Recomendado por 100% · 28 avaliações). Textos das pacientes, só com ajustes de pontuação.
+// Avaliações reais do perfil da Dra. Rejane no Google (publicadas há cerca de um ano).
+// Textos das pacientes, só com ajustes de pontuação e digitação. Nos dois primeiros, o Google mostra
+// o texto cortado ("Mais"), então o depoimento termina na última frase completa.
 export const testimonials: {
   name: string;
   city?: string;
@@ -125,40 +120,34 @@ export const testimonials: {
   profile?: string;
 }[] = [
   {
-    name: "Mônica Dias",
-    dateTime: "2017-08-16",
-    text: "Excelente nutricionista! Atualizada e muito dedicada, obtive resultado rápido e sem sacrifício com a reeducação alimentar prescrita, pré e pós treino. Recomendo com toda a certeza!",
-    profile: site.facebookReviews,
+    name: "Daniela Brun",
+    text: "Quero deixar registrada a minha gratidão à Dra. Rejane, nutricionista e iridóloga. Ela é uma profissional excelente, atenciosa, dedicada e extremamente competente. Seu atendimento é essencial para minha saúde e bem-estar, e os resultados que estou alcançando são visíveis e muito positivos. Recomendo de olhos fechados!",
+    profile: site.googleProfile,
   },
   {
-    name: "Vanessa Morais",
-    dateTime: "2017-01-17",
-    text: "Meu marido e eu temos uma alimentação gostosa e saudável. Dra Rejane é excepcional, aprendemos o melhor e nos sentimos muito bem além de comer delícias.",
-    profile: site.facebookReviews,
+    name: "Ana Paula Ramos",
+    text: "Excelente atendimento. A Dra fez a análise completa da minha saúde pela íris do olho, além de dar toda uma explicação detalhada dos exames que mostrei. Nunca um médico me explicou tantos detalhes como ela explicou. Fiquei encantada com a consulta. Agora já estou fazendo meu tratamento e acompanhamento. Recomendo a todos que procurem a Dra Rejane, se desejam realmente um atendimento e tratamento certo para suas necessidades pessoais envolvendo a saúde.",
+    profile: site.googleProfile,
   },
   {
-    name: "Andreia Deluca",
-    dateTime: "2017-02-09",
-    text: "Fiquei muito satisfeita em levar minha filha e observar tanta atenção e competência no atendimento. Começamos hoje um acompanhamento e estou muito confiante!",
-    profile: site.facebookReviews,
+    name: "Scarlet Rebeca",
+    text: "A Dra. Rejane me ensinou a olhar para o meu corpo e para a minha vida com mais carinho e consciência. Com ela, aprendi o real significado de cuidar de mim, com equilíbrio, respeito e amor próprio. Sou muito grata por todo o cuidado, atenção e profissionalismo com que ela me acompanha, e também por estender esse carinho à minha família nas consultas. Obrigada por transformar saúde em acolhimento!",
+    profile: site.googleProfile,
   },
   {
-    name: "Liliane de Paula",
-    dateTime: "2018-03-16",
-    text: "Uma profissional nota 1000, amo como pessoa e amo os resultados.",
-    profile: site.facebookReviews,
+    name: "Marcia Vidart",
+    text: "Uma profissional excelente, além de tratar com suplementos e dieta, ela nos dá muita atenção no lado emocional, é muito tranquila. Eu e minha mãe nos tratamos há mais de 10 anos, sempre muito certeira.",
+    profile: site.googleProfile,
   },
   {
-    name: "Amanda",
-    dateTime: "2019-04-01",
-    text: "Excelente profissional. Excelente método.",
-    profile: site.facebookReviews,
+    name: "Leila Silveira",
+    text: "Faz mais de 30 anos que consulto com a Dra. Rejane. Profissional eficiente, dedicada e atenciosa com seus clientes. Sou suspeita, pois amo ela demais e muito me ajudou quando precisei. Eu indico, sempre, esta maravilhosa profissional. Por que eu gosto? Porque procuro manter meus corpos físico, mental, emocional e etérico saudáveis. É isto que esta profissional consegue fazer: manter meus corpos saudáveis, equilibrados e harmoniosos.",
+    profile: site.googleProfile,
   },
   {
-    name: "Giane Fagundes Coelho",
-    dateTime: "2019-02-19",
-    text: "Recomendo, ela é uma excelente profissional.",
-    profile: site.facebookReviews,
+    name: "Teresinha Moraes",
+    text: "Já conheço a Dra. Rejane há bastante tempo. Meu esposo teve uma doença que não tinha cura, mas ele teve acompanhamento médico e também pela Nutri Rejane. Com todos os cuidados que tivemos, ele teve vida além do previsto pelo médico.",
+    profile: site.googleProfile,
   },
 ];
 
