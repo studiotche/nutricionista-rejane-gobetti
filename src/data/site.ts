@@ -67,6 +67,8 @@ export const site = {
     about: "/assets/images/sobre-rejane-gobetti.webp",
     processBg: "/assets/images/nutricionista-fundo-sessao-agende.webp",
     favicon: "/assets/images/favicon-rejane-gobetti.webp",
+    consultorio: "/assets/images/consultorio-rejane-gobetti.webp",
+    atendimento: "/assets/images/atendimento-rejane-gobetti.webp",
   },
 } as const;
 

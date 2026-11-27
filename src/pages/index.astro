@@ -191,8 +191,8 @@ const jsonLd = {
           <img
             src={asset(site.assets.hero)}
             alt={`Nutricionista ${site.name} em atendimento no consultório em ${site.city}`}
-            width="2950"
-            height="1440"
+            width="1920"
+            height="1000"
             fetchpriority="high"
           />
         </picture>
@@ -428,9 +428,9 @@ const jsonLd = {
           <div class="image-frame about-frame">
             <img
               src={asset(site.assets.about)}
-              alt={`Nutricionista ${site.name} no consultório em ${site.city}`}
-              width="704"
-              height="874"
+              alt={`Nutricionista ${site.name} orientando sobre suplementação no consultório`}
+              width="460"
+              height="600"
               loading="lazy"
             />
           </div>
@@ -475,6 +475,28 @@ const jsonLd = {
               >Centro de {site.city}</span
             >
           </h2>
+        </div>
+        <div class="consultorio-gallery" aria-label={`Imagens do consultório em ${site.city}`}>
+          <figure>
+            <img
+              src={asset(site.assets.consultorio)}
+              alt={`Recepção do consultório da nutricionista ${site.name} no Centro de ${site.city}`}
+              width="580"
+              height="380"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure>
+            <img
+              src={asset(site.assets.atendimento)}
+              alt={`Nutricionista ${site.name} em atendimento com paciente no consultório`}
+              width="580"
+              height="380"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
         <div class="locations-grid locations-duo">
           {
