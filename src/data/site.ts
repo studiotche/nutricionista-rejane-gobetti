@@ -62,6 +62,7 @@ export const site = {
   },
   assets: {
     logo: "/assets/images/logo-nutricionista-rejane-gobetti.svg",
+    logoWhite: "/assets/images/logo-nutricionista-rejane-gobetti-branco.svg",
     hero: "/assets/images/hero-rejane-gobetti.webp",
     heroMobile: "/assets/images/hero-mobile-rejane-gobetti.webp",
     about: "/assets/images/sobre-rejane-gobetti.webp",
