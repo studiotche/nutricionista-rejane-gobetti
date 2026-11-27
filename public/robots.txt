@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studiotche.github.io/nutricionista-rejane-gobetti/sitemap-index.xml
